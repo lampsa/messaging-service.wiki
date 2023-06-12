@@ -1,7 +1,7 @@
 # Class design
 
 ## The Cloud Agnostic Interface
-The class diagram below presents the basic cloud agnostic API for the messaging client. The idea is to provide the thinnest viable wrapper for the services that provides the least common delimiter feature, i.e. features that are supported by all the prospective cloud providers.
+The cloud agnostic API aims to provide a unified and consistent interface for interacting with messaging services across multiple cloud providers. It abstracts away the specific details and differences of each provider, allowing developers to write code that is independent of the underlying cloud messaging service. The goal is to provide a "least common denominator" feature set that is supported by all the prospective cloud providers, ensuring portability and flexibility.
 
 |![](https://github.com/lampsa/messaging-service/blob/main/assets/api.svg)|
 |:--:|
