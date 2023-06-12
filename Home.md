@@ -14,6 +14,10 @@ Api synopsis:
   - `void completeMessage(String queueName, String handle)` marks the message to be processed in the queue. The semantics of this may vary between the cloud providers.
     - abandoning the message, e.g. placing it to dead letter queue is not supported at this stage
   - `void close()` closes the underlying client
+- `MessagingServiceBuilder` can be used to create cloud provider specific instance of `MessagingService`
+  - The interface does not offer many configuration options as they are expected to come an external source, e.g. environment variables. This is to avoid coupling the application code to a particular provider
+    - The protected method `provider(String)` can be use to override the configuration and meant to be used for testing only
+
 
 ## Exception Handling
 The exception handling is perhaps the most challenging part of the implementation.There are so many different types of exceptions that can arise, while interacting with the cloud messaging services.
