@@ -9,7 +9,10 @@ The class diagram below presents the basic cloud agnostic API for the messaging 
 
 - `MessagingService` interface serves as an universal entry point for any of the cloud messaging services in scope
   - `void sendMessage(String queueName, SendMessageWrapper message)` sends a message
-  - `List<ReceivedMessageWrapper> receiveMessages(String queueName, int maxMessages)` received at most `maxMessages` message from `queueName`
+  - `List<ReceivedMessageWrapper> receiveMessages(String queueName, int maxMessages)` received at most `maxMessages` message from the queue denoted by `queueName`
+
+## Exception Handling
+The exception handling is perhaps the most challenging part of the implementation.There are so many different types of exceptions that can arise, while interacting with the cloud messaging services.
 
 ## AWS SQS Support
 
