@@ -1,9 +1,10 @@
 # Class design
 
 ## The Cloud Agnostic Interface
+The class diagram below presents the basic cloud agnostic API for the messaging client. The `MessageService` interface
 |![](https://github.com/lampsa/messaging-service/blob/main/assets/api.svg)|
 |:--:|
-| *Class diagram* |
+| *The Cloud Agnostic API Class diagram* |
 
 
 ## AWS SQS Support
