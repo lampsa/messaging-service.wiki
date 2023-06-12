@@ -25,14 +25,14 @@ The cloud agnostic API aims to provide a unified and consistent interface for in
   - `String handle`
   - `String id`
 
-## Exception Handling
-The exception handling is perhaps the most challenging part of the implementation.There are so many different types of exceptions that can arise, while interacting with the cloud messaging services.
-
 ## AWS SQS Support
 
 |![](https://github.com/lampsa/messaging-service/blob/main/assets/class_diagram.svg)|
 |:--:|
 | *The SQS Support Class Diagram* |
+
+## Exception Handling
+The exception handling is perhaps the most challenging part of the implementation.There are so many different types of exceptions that can arise, while interacting with the cloud messaging services.
 
 # Considerations for Supporting Other Cloud Providers
 
