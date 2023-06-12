@@ -1,13 +1,12 @@
 # Class design
 
 ## The Cloud Agnostic Interface
-The cloud agnostic API aims to provide a unified and consistent interface for interacting with messaging services across multiple cloud providers. It abstracts away the specific details and differences of each provider, allowing developers to write code that is independent of the underlying cloud messaging service. The goal is to provide a "least common denominator" feature set that is supported by all the prospective cloud providers, ensuring portability and flexibility. The classes for the API are presented in the class diagram below.
+The cloud agnostic API aims to provide a unified and consistent interface for interacting with messaging services across multiple cloud providers. It abstracts away the specific details and differences of each provider, allowing developers to write code that is independent of the underlying cloud messaging service. The goal is to provide a "least common denominator" feature set that is supported by all the prospective cloud providers, ensuring portability and flexibility. The classes for the API are presented in the class diagram below. A short synopsis of the classes is also given below the diagram.
 
 |![](https://github.com/lampsa/messaging-service/blob/main/assets/api.svg)|
 |:--:|
 | *The Cloud Agnostic API Class diagram* |
 
-Api synopsis:
 - `MessagingService` interface serves as an universal entry point for any of the cloud messaging services in scope
   - `void sendMessage(String queueName, SendMessageWrapper message)` sends a message
   - `List<ReceivedMessageWrapper> receiveMessages(String queueName, int maxMessages)` received at most `maxMessages` message from the queue denoted by `queueName`
