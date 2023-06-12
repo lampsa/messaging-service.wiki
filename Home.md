@@ -28,7 +28,7 @@ The exception handling is perhaps the most challenging part of the implementatio
 
 |![](https://github.com/lampsa/messaging-service/blob/main/assets/class_diagram.svg)|
 |:--:|
-| *Class diagram* |
+| *The SQS Support Class Diagram* |
 
 # Considerations for Supporting Other Cloud Providers
 
