@@ -6,7 +6,9 @@ The class diagram below presents the basic cloud agnostic API for the messaging 
 |:--:|
 | *The Cloud Agnostic API Class diagram* |
 
-- `MessagingService` interface
+- `MessagingService` interface serves as an universal entry point for any of the cloud messaging services in scope
+  - `void sendMessage(String queueName, SendMessageWrapper message)` sends a message
+  - `List<ReceivedMessageWrapper> receiveMessages(String queueName, int maxMessages)` received at most `maxMessages` message from `queueName`
 
 ## AWS SQS Support
 
