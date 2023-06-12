@@ -19,7 +19,12 @@ Api synopsis:
     - The protected method `provider(String)` can be use to override the configuration and is meant to be used for testing only
 - `SendMessageWrapper` is a data transfer object for a generic queueable message and it can be create by using `SendMessageBuilder`. It has the following fields (getters are omitted from the diagram):
   - `Map<String, String> attributes`
-- `ReceivedMessageWrapper` is a data transfer object for a generic item read from a queue and it can be create by using `ReceivedMessageBuilder`
+  - `String payload`
+- `ReceivedMessageWrapper` is a data transfer object for a generic item read from a queue and it can be create by using `ReceivedMessageBuilder`. It has the following fields (getters are omitted from the diagram):
+  - `Map<String, String> attributes`
+  - `String payload`
+  - `String handle`
+  - `String id`
 
 ## Exception Handling
 The exception handling is perhaps the most challenging part of the implementation.There are so many different types of exceptions that can arise, while interacting with the cloud messaging services.
