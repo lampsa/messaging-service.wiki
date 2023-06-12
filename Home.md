@@ -18,7 +18,7 @@ Api synopsis:
   - The interface does not offer many configuration options as they are expected to come an external source, e.g. environment variables. This is to avoid coupling the application code to a particular provider
     - The protected method `provider(String)` can be use to override the configuration and is meant to be used for testing only
 - `SendMessageWrapper` is a data transfer object for a generic queueable message and it can be create by using `SendMessageBuilder`. It has the following fields (getters are omitted from the diagram):
-  - 
+  - `headers<String, String>´
 - `ReceivedMessageWrapper` is a data transfer object for a generic item read from a queue and it can be create by using `ReceivedMessageBuilder`
 
 ## Exception Handling
@@ -30,5 +30,5 @@ The exception handling is perhaps the most challenging part of the implementatio
 |:--:|
 | *Class diagram* |
 
-# Consideration for Supporting Other Cloud Providers
+# Considerations for Supporting Other Cloud Providers
 
