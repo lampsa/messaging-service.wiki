@@ -45,7 +45,7 @@ We start with the journey to cloud agnostic exceptions with [SqsException](https
 - [MessageNotInflightException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/MessageNotInflightException.html), [ReceiptHandleIsInvalidException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/ReceiptHandleIsInvalidException.html) 
 - [OverLimitException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/OverLimitException.html)
  
--[PurgeQueueInProgressException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/PurgeQueueInProgressException.html), [QueueDeletedRecentlyException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/QueueDeletedRecentlyException.html)
+- [PurgeQueueInProgressException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/PurgeQueueInProgressException.html), [QueueDeletedRecentlyException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/QueueDeletedRecentlyException.html)
 
 - [QueueDoesNotExistException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/QueueDoesNotExistException.html), 
 [ResourceNotFoundException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/ResourceNotFoundException.html), [UnsupportedOperationException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/UnsupportedOperationException.html)
