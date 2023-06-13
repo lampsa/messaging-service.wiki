@@ -20,11 +20,11 @@ The cloud agnostic API aims to provide a unified and consistent interface for in
     - The protected method `provider(String)` can be use to override the configuration and is meant to be used for testing only
 - `SendMessageWrapper` is a data transfer object for a generic queueable message and it can be create by using `SendMessageBuilder`. It has the following fields (getters are omitted from the diagram):
   - `Map<String, String> attributes`
-  - `String payload`
+  - `String payload` contains the payload of the message as a String.
 - `ReceivedMessageWrapper` is a data transfer object for a generic item read from a queue and it can be create by using `ReceivedMessageBuilder`. It has the following fields (getters are omitted from the diagram):
   - `Map<String, String> attributes`
-  - `String payload`
-  - `String handle`
+  - `String payload` contains the payload of the message as a String.
+  - `String handle` 
   - `String id`
 
 ## AWS SQS Support
