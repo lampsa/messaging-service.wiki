@@ -13,7 +13,7 @@ The cloud agnostic API aims to provide a unified and consistent interface for in
   - `void sendMessage(String queueName, SendMessageWrapper message)` sends a message
   - `List<ReceivedMessageWrapper> receiveMessages(String queueName, int maxMessages)` received at most `maxMessages` message from the queue denoted by `queueName`
   - `void completeMessage(String queueName, String handle)` marks the message to be processed in the queue. The semantics of this may vary between the cloud providers.
-    - This method is not required by the specification, but it helps a lot with repeatable integration tests and helps to formulate `ReceivedMessageWrapper` in more realistic manner with inclusion of the message handle
+    - This method is not required by the specification, but it helps a lot with repeatable integration tests and helps to specify `ReceivedMessageWrapper` more realistically and including the message handle
     - Abandoning the message, e.g. placing it to dead letter queue is not also supported at this stage
 - `MessagingServiceBuilder` can be used to create cloud provider specific instance of `MessagingService`
   - The interface does not offer many configuration options as they are expected to come an external source, e.g. environment variables. This is to avoid coupling the application code to a particular provider
