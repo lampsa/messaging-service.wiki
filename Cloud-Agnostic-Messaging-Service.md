@@ -54,4 +54,6 @@ We start with the journey to cloud agnostic exceptions with [SqsException](https
 Unfortunately, the queue operations also throw a generic [AwsServiceException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/awscore/exception/AwsServiceException.html), which has a vast amount (298) of subtypes. It is safe to say that most of the subtypes are utterly irrelevant to the service and will never be thrown. Sadly, I don't have time to comb them through as part of this exercise. 
 
 # Considerations for Supporting Other Cloud Providers
-[fifo](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/high-throughput-fifo.html)
+## Partitioning
+Partitioning is an important consideration for supporting multiple cloud platforms. For example, consider
+[SQS high throughput fifo queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/high-throughput-fifo.html)
