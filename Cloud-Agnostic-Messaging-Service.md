@@ -45,7 +45,7 @@ We start with the journey to cloud agnostic exceptions with [SqsException](https
 - **Message Publishing Exceptions:**
 [InvalidAttributeNameException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/InvalidAttributeNameException.html), [InvalidIdFormatException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/InvalidIdFormatException.html), [InvalidMessageContentsException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/InvalidMessageContentsException.html)
 
-- [MessageNotInflightException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/MessageNotInflightException.html), [ReceiptHandleIsInvalidException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/ReceiptHandleIsInvalidException.html) 
+- **Message Processing Exceptions:** [MessageNotInflightException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/MessageNotInflightException.html), [ReceiptHandleIsInvalidException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/ReceiptHandleIsInvalidException.html) 
 - **Throttling and Rate Limiting Exceptions:** [OverLimitException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/OverLimitException.html)
  
 - [PurgeQueueInProgressException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/PurgeQueueInProgressException.html), [QueueDeletedRecentlyException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/QueueDeletedRecentlyException.html)
