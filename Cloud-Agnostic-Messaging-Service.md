@@ -56,4 +56,4 @@ Unfortunately, the queue operations also throw a generic [AwsServiceException](h
 # Considerations for Supporting Other Cloud Providers
 ## Partitioning
 Partitioning is an important consideration for supporting multiple cloud platforms. For example, consider
-[SQS high throughput fifo queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/high-throughput-fifo.html)
+[High throughput for FIFO queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/high-throughput-fifo.html)
