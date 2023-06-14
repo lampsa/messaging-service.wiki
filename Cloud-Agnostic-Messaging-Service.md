@@ -50,7 +50,7 @@ We start with the journey to cloud agnostic exceptions with [SqsException](https
  
 - [PurgeQueueInProgressException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/PurgeQueueInProgressException.html), [QueueDeletedRecentlyException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/QueueDeletedRecentlyException.html)
 
-- [QueueDoesNotExistException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/QueueDoesNotExistException.html), 
+- **Resource Management:** [QueueDoesNotExistException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/QueueDoesNotExistException.html), 
 [ResourceNotFoundException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/ResourceNotFoundException.html), [UnsupportedOperationException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/UnsupportedOperationException.html)
 
 Unfortunately, the queue operations also throw a generic [AwsServiceException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/awscore/exception/AwsServiceException.html), which has a vast amount (298) of subtypes. It is safe to say that most of the subtypes are utterly irrelevant to the service and will never be thrown. Sadly, I don't have time to comb them through as part of this exercise. 
