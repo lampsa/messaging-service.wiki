@@ -57,4 +57,5 @@ Unfortunately, the queue operations also throw a generic [AwsServiceException](h
 
 # Considerations for Supporting Other Cloud Providers
 ## Partitioning
-Partitioning is an important consideration for supporting multiple cloud platforms. For example, consider ordering and parallelism in [High throughput for FIFO queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/high-throughput-fifo.html). Messages within the same message group are processed sequentially, while messages from different groups can be processed in parallel. But beyond that there is little control over the processing order as the platform can, for example, scale the number partitions up or down. 
+Partitioning is an important consideration for supporting multiple cloud platforms. For example, consider ordering and parallelism in [High throughput for FIFO queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/high-throughput-fifo.html). Messages within the same message group are processed sequentially, while messages from different groups can be processed in parallel. But beyond that there is little control over the processing order as the platform can, for example, scale the number partitions up or down. Therefore, it is not really possible to consume just one partition at the time.
+
