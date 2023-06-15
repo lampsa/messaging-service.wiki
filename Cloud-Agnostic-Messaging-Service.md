@@ -49,7 +49,6 @@ We start with the journey to cloud agnostic exceptions with [SqsException](https
 - **Throttling and Rate Limiting Exceptions:** [OverLimitException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/OverLimitException.html)
  
 - **Queue Management Exceptions:** [PurgeQueueInProgressException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/PurgeQueueInProgressException.html), [QueueDeletedRecentlyException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/QueueDeletedRecentlyException.html)
-  - These exceptions typically occur when performing administrative or management operations on a queue.
 
 - **Resource Management Exceptions:** [QueueDoesNotExistException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/QueueDoesNotExistException.html), 
 [ResourceNotFoundException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/ResourceNotFoundException.html), [UnsupportedOperationException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/UnsupportedOperationException.html)
