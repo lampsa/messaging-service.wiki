@@ -27,6 +27,10 @@ The cloud agnostic API aims to provide a unified and consistent interface for in
   - `String handle` 
   - `String id`
 
+|![](https://github.com/lampsa/messaging-service/blob/main/assets/receiver_api_class_diagram.svg)|
+|:--:|
+| *The Cloud Agnostic API Class diagram* |
+
 ## AWS SQS Support
 The SQS specific parts of the library are presented in the class diagram below.
 
