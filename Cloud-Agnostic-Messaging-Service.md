@@ -3,9 +3,7 @@
 ## The Cloud Agnostic Interface
 The cloud agnostic API aims to provide a unified and consistent interface for interacting with messaging services across multiple cloud providers. It abstracts away the specific details and differences of each provider, allowing developers to write code that is independent of the underlying cloud messaging service. The goal is to provide a "least common denominator" feature set that is supported by all the prospective cloud providers, ensuring portability and flexibility. The classes for the API are presented in the class diagram below. A short synopsis of the classes is also given below the diagram.
 
-:grey_exclamation: Note that asynchronous is not currently supported. It would require its own `AsyncMessagingService` interface.
-
-### Message Sender
+### Message Sender API
 
 |![](https://github.com/lampsa/messaging-service/blob/main/assets/sender_api_class_diagram.svg)|
 |:--:|
@@ -23,6 +21,9 @@ The cloud agnostic API aims to provide a unified and consistent interface for in
   - `String partitionKey` is used to determine to which queue partition the message is send
   - `Builder` is a static subclass that can be used to create a `SendMessageWrapper` DTO
 
+:grey_exclamation: Note that asynchronous is not currently supported. It would require its own `AsyncMessageSender` interface.
+
+### Message Receiver API
 |![](https://github.com/lampsa/messaging-service/blob/main/assets/receiver_api_class_diagram.svg)|
 |:--:|
 | *The Cloud Agnostic Message Receiver API Class diagram* |
