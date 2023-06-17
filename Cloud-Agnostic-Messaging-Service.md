@@ -9,8 +9,8 @@ The cloud agnostic API aims to provide a unified and consistent interface for in
 |:--:|
 | *The Cloud Agnostic Message Sender API Class diagram* |
 
-- `MessageSender` interface serves as an universal entry point for any of the cloud messaging services in scope
-  - `void sendMessage(String queueName, SendMessageWrapper message)` sends a message 
+- `MessageSender` interface serves as an universal entry point for sending a message to any of the cloud messaging services in scope
+  - `void sendMessage(String queueName, SendMessageWrapper message)` sends a message to the specified queue
   - `Builder` is a static subclass that can be used to create cloud provider specific instance of `MessageSender`
     - The interface does not offer many configuration options as they are expected to come an external source, e.g. environment variables. This is to avoid coupling the application code to a particular provider
     - The protected method `provider(String)` can be use to override the configuration and is meant to be used for testing only
@@ -27,6 +27,7 @@ The cloud agnostic API aims to provide a unified and consistent interface for in
 |![](https://github.com/lampsa/messaging-service/blob/main/assets/receiver_api_class_diagram.svg)|
 |:--:|
 | *The Cloud Agnostic Message Receiver API Class diagram* |
+- `MessageReceiver` interface serves as an universal entry point for receiving message from any of the cloud messaging services in scope
 - `ReceivedMessageWrapper` is a data transfer object for a generic item read from a queue and it can be create by using `ReceivedMessageBuilder`. It has the following fields (getters are omitted from the diagram):
   - `Map<String, String> attributes`
   - `String payload` contains the payload of the message as a String.
