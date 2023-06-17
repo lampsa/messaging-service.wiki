@@ -29,11 +29,17 @@ The cloud agnostic API aims to provide a unified and consistent interface for in
 | *The Cloud Agnostic Message Receiver API Class diagram* |
 - `MessageReceiver` interface serves as an universal entry point for receiving message from any of the cloud messaging services in scope
   - `receiveMessages(String queueName, MessageHandler handler)` registers a `MessageHandler` (see below) instance, which is called as messages are received from the specified queue
-- `ReceivedMessageWrapper` is a data transfer object for a generic item read from a queue and it can be create by using `ReceivedMessageBuilder`. It has the following fields (getters are omitted from the diagram):
+  - `stop()` method stops the messages being directed to the handler (used for testing)
+- `ReceivedMessageWrapper` is a data transfer object (DTO) for a generic item read from a queue and it can be create by using `ReceivedMessageBuilder`. It has the following fields (getters are omitted from the diagram):
+  - `String id`
   - `Map<String, String> attributes`
-  - `String payload` contains the payload of the message as a String.
-  - `String handle` 
-
+  - `String payload` contains the payload of the message as a String
+- `MessageHandler`
+  - `ProcessingState onMessageReceived(ReceivedMessageWrapper message)`
+- `ProcessingState`
+  - `PROCESSED`
+  - `SKIPPED`
+  - `ABANDONED`
 ## AWS SQS Support
 The SQS specific parts of the library are presented in the class diagram below.
 
