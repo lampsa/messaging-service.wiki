@@ -41,15 +41,19 @@ The cloud agnostic API aims to provide a unified and consistent interface for in
   - `SKIPPED`
   - `ABANDONED`
 ## AWS SQS Support
-The SQS specific parts of the library are presented in the class diagram below.
 
+### Message Sender Implementation
+The SQS specific parts of the library are presented in the class diagram below.
+|![](https://github.com/lampsa/messaging-service/blob/main/assets/sender_sqs_class_diagram.svg)|
+|:--:|
+| *The SQS Support Class Diagram* |
+
+### Message Receiver Implementation
 |![](https://github.com/lampsa/messaging-service/blob/main/assets/receiver_sqs_class_diagram.svg)|
 |:--:|
 | *The SQS Support Class Diagram* |
 
-|![](https://github.com/lampsa/messaging-service/blob/main/assets/sender_sqs_class_diagram.svg)|
-|:--:|
-| *The SQS Support Class Diagram* |
+
 
 
 ## Exception Handling
