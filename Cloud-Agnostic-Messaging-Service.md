@@ -53,13 +53,14 @@ Both Sender and Receiver implementations for SQS extend a common base class `Abs
 The AWS implemented `SqsClient` has a `getQueueUrl(GetQueueUrlRequest)` method, which returns in `GetQueueUrlResponse` that contains the queue url. This functionality is encapsulated to `AbstractSqsClient` along with caching results.
 
 Another piece of shared functionality for both the sender and the receiver implementations is `SqsExceptionMapper`, which maps the SQS specific exceptions to cloud agnostic ones (see [Exception Handling](https://github.com/lampsa/messaging-service/wiki/Cloud-Agnostic-Messaging-Service#exception-handling)). It has a single method:
-- mapToCloudAgnosticException(SqsException e), which throws a suitable cloud agnostic exception.
+- mapToCloudAgnosticException(SqsException e), which throws a suitable cloud agnostic exception
 
 ### Message Sender Implementation
 The SQS specific parts of the library are presented in the class diagram below.
 |![](https://github.com/lampsa/messaging-service/blob/main/assets/sender_sqs_class_diagram.svg)|
 |:--:|
 | *The SQS Support for Message Sending Class Diagram* |
+- `SqsMessageSender` implements the cloud agnostic `MessageSender` interface to send messages to the SQS service using AWS implemented `SqsClient`. It also uses the `SqsExceptionHandler` to map potentially resulting exceptions to cloud agnostic ones 
 
 ### Message Receiver Implementation
 |![](https://github.com/lampsa/messaging-service/blob/main/assets/receiver_sqs_class_diagram.svg)|
