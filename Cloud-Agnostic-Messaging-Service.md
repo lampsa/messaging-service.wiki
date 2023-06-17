@@ -16,10 +16,12 @@ The cloud agnostic API aims to provide a unified and consistent interface for in
   - `Builder` is a static subclass that can be used to create cloud provider specific instance of `MessageSender`
     - The interface does not offer many configuration options as they are expected to come an external source, e.g. environment variables. This is to avoid coupling the application code to a particular provider
     - The protected method `provider(String)` can be use to override the configuration and is meant to be used for testing only
-- `SendMessageWrapper` is a data transfer object for a generic queueable message and it can be create by using `SendMessageBuilder`. It has the following fields (getters are omitted from the diagram):
-  - `String id`
-  - `Map<String, String> attributes`
-  - `String payload` contains the payload of the message as a String.
+- `SendMessageWrapper` is a data transfer object (DTO) for a generic queueable message. It has the following fields (getters are omitted from the diagram):
+  - `String id` is the unique identifier of the message
+  - `Map<String, String> attributes` contains the message attributes
+  - `String payload` contains the payload of the message as a String
+  - `String partitionKey` is used to determine to which queue partition the message is send
+  - `Builder` is a static subclass that can be used to create a `SendMessageWrapper` DTO
 
 |![](https://github.com/lampsa/messaging-service/blob/main/assets/receiver_api_class_diagram.svg)|
 |:--:|
