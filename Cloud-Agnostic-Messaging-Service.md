@@ -47,12 +47,12 @@ The cloud agnostic API aims to provide a unified and consistent interface for in
 The SQS specific parts of the library are presented in the class diagram below.
 |![](https://github.com/lampsa/messaging-service/blob/main/assets/sender_sqs_class_diagram.svg)|
 |:--:|
-| *The SQS Support Class Diagram* |
+| *The SQS Support for Message Sending Class Diagram* |
 
 ### Message Receiver Implementation
 |![](https://github.com/lampsa/messaging-service/blob/main/assets/receiver_sqs_class_diagram.svg)|
 |:--:|
-| *The SQS Support Class Diagram* |
+| *The SQS Support for Receiving Messages Class Diagram* |
 
 
 
