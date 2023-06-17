@@ -67,8 +67,8 @@ The SQS specific parts of the library are presented in the class diagram below.
 |![](https://github.com/lampsa/messaging-service/blob/main/assets/receiver_sqs_class_diagram.svg)|
 |:--:|
 | *The SQS Support for Receiving Messages Class Diagram* |
-
-
+- `SqsMessageReceiver` implements the cloud agnostic `MessageReceive` interface to receive messages from the SQS service using AWS implemented `SqsClient`. It also uses the `SqsExceptionHandler` to map potentially resulting exceptions to cloud agnostic ones
+- `SqsClient` has `receiveMessages(ReceiveMessagesRequest)` method, which `SqsMessageReceiver` uses to send requests to the SQS service, which result in `ReceiveMessagesResponse` to be sent back
 
 
 ## Exception Handling
