@@ -72,5 +72,5 @@ But on the consumer side, the these systems differ significantly. In AWS SQS, th
 
 The partitioning/ordering problem may or may not be significant depending on the use case, but the semantic differences between message group id and partition key are something to consider.
 
-## Acknowledging 
+## Acknowledging Messages
 
