@@ -37,9 +37,9 @@ The cloud agnostic API aims to provide a unified and consistent interface for in
 - `MessageHandler`
   - `ProcessingState onMessageReceived(ReceivedMessageWrapper message)`
 - `ProcessingState`
-  - `PROCESSED`
-  - `SKIPPED`
-  - `ABANDONED`
+  - `PROCESSED` means that the consumer processed the message
+  - `SKIPPED` means that the consumer skipped the message
+  - `ABANDONED` means that the consumer abandoned the message and it should be placed to DLQ (not implemented)
 ## AWS SQS Support
 
 ### Message Sender Implementation
