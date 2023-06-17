@@ -70,7 +70,7 @@ Partitioning is an important consideration for supporting multiple cloud platfor
 
 But on the consumer side, the these systems differ significantly. In AWS SQS, there is very little control over, which partitions the client consumes as the platform can, for example, scale the number partitions up or down. Therefore, it is not really possible to consume just one partition at the time in AWS SQS. On the other hand, you must consume a partition or multiple partitions per client. One approach here coule be to use message groups to denote logical partitions.
 
-The partitioning/ordering problem may or may not be significant depending on the use case, but the semantic differences of message group id and partition key are something to consider.
+The partitioning/ordering problem may or may not be significant depending on the use case, but the semantic differences between message group id and partition key are something to consider.
 
 ## Acknowledging 
 
