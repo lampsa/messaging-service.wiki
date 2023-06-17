@@ -13,7 +13,7 @@ The cloud agnostic API aims to provide a unified and consistent interface for in
 
 - `MessageSender` interface serves as an universal entry point for any of the cloud messaging services in scope
   - `void sendMessage(String queueName, SendMessageWrapper message)` sends a message 
-- Its static subclass`Builder` can be used to create cloud provider specific instance of `MessageSender`
+  - `Builder` is a static subclass that can be used to create cloud provider specific instance of `MessageSender`
   - The interface does not offer many configuration options as they are expected to come an external source, e.g. environment variables. This is to avoid coupling the application code to a particular provider
     - The protected method `provider(String)` can be use to override the configuration and is meant to be used for testing only
 - `SendMessageWrapper` is a data transfer object for a generic queueable message and it can be create by using `SendMessageBuilder`. It has the following fields (getters are omitted from the diagram):
