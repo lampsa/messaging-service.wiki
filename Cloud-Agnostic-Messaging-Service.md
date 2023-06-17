@@ -31,8 +31,8 @@ The cloud agnostic API aims to provide a unified and consistent interface for in
   - `receiveMessages(String queueName, MessageHandler handler)` registers a `MessageHandler` (see below) instance, which is called as messages are received from the specified queue
   - `stop()` method stops the messages being directed to the handler (used for testing)
 - `ReceivedMessageWrapper` is a data transfer object (DTO) for a generic item read from a queue and it can be create by using `ReceivedMessageBuilder`. It has the following fields (getters are omitted from the diagram):
-  - `String id`
-  - `Map<String, String> attributes`
+  - `String id` is the unique identifier of the message
+  - `Map<String, String> attributes` are the message attributes
   - `String payload` contains the payload of the message as a String
 - `MessageHandler` is the interface that the client should implement to process messages
   - `ProcessingState onMessageReceived(ReceivedMessageWrapper message)` method is called every time a message is received from the queue the client is listening.
@@ -42,6 +42,13 @@ The cloud agnostic API aims to provide a unified and consistent interface for in
   - `SKIPPED` means that the consumer skipped the message
   - `ABANDONED` means that the consumer abandoned the message and it should be placed to DLQ (not implemented)
 ## AWS SQS Support
+Both Sender and Receiver implementations for SQS extend a common base class `AbstractSqsClient`. It has the following methods, which can be accessed by its subclasses (and tests):
+- `SqsClient` is the AWS implementation of the SQS client library
+ - `getSqsClient()` allows subclasses to access the client
+ - `setSqsClient(SqsClient)` allows tests to mock the client library implementation
+- `queueUrlCache` caches the queue locations retrieved from the SQS server
+ - getQueueUrlForQueue(String) fetch the queue url for queue name either from the cache or the SQS service
+ - setQueueUrlForQueue(String, String) allows unit tests to set a bogus url into the cache, when mocked `SqsClient` is used
 
 ### Message Sender Implementation
 The SQS specific parts of the library are presented in the class diagram below.
