@@ -34,6 +34,11 @@ The SQS specific parts of the library are presented in the class diagram below.
 |:--:|
 | *The SQS Support Class Diagram* |
 
+|![](https://github.com/lampsa/messaging-service/blob/main/assets/sender_class_diagram.svg)|
+|:--:|
+| *The SQS Support Class Diagram* |
+
+
 ## Exception Handling
 The exception handling is perhaps the most challenging part of the implementation.There are so many different types of exceptions that can arise, while interacting with the cloud messaging services. Yet, leaking these exceptions to application code would couple the code to the underlying platform.
 
