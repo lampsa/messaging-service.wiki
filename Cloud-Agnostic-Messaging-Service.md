@@ -66,5 +66,11 @@ Unfortunately, the queue operations also throw a generic [AwsServiceException](h
 
 # Considerations for Supporting Other Cloud Providers
 ## Partitioning
-Partitioning is an important consideration for supporting multiple cloud platforms. For example, consider ordering and parallelism in [High throughput for FIFO queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/high-throughput-fifo.html). Messages within the same message group are processed sequentially, while messages from different groups can be processed in parallel. But beyond that there is little control over the processing order as the platform can, for example, scale the number partitions up or down. Therefore, it is not really possible to consume just one partition at the time in AWS SQS.
+Partitioning is an important consideration for supporting multiple cloud platforms. For example, consider ordering and parallelism in [High throughput for FIFO queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/high-throughput-fifo.html). Messages within the same message group are processed sequentially, while messages from different groups can be processed in parallel. This behaviour is  pretty similar to using partition keys in systems like Azure Event Hub. On the producer side, the client can be certain that events send with the same message group id or partition key are processed sequentially.
+
+But on the consumer side, the these systems differ significantly. In AWS SQS, there is very little control over, which partitions the client consumes as the platform can, for example, scale the number partitions up or down. Therefore, it is not really possible to consume just one partition at the time in AWS SQS. On the other hand, you must consume a partition or multiple partitions per client. One approach here coule be to use message groups to denote logical partitions.
+
+The partitioning/ordering problem may or may not be significant depending on the use case, but the semantic differences of message group id and partition key are something to consider.
+
+## Acknowledging 
 
