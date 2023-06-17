@@ -50,7 +50,7 @@ Both Sender and Receiver implementations for SQS extend a common base class `Abs
  - `getQueueUrlForQueue(String)` fetch the queue url for queue name either from the cache or the SQS service
  - `setQueueUrlForQueue(String, String)` allows unit tests to set a bogus url into the cache, when mocked `SqsClient` is used
 
-The queue urls are retrieved from the SQS service by using the AWS implemented `GetQueueUrlRequest`, which results in `GetQueueUrlResponse`.
+The AWS implemented `SqsClient` has a `getQueueUrl(GetQueueUrlRequest)` method, which returns in `GetQueueUrlResponse` that contains the queue url. This functionality is encapsulated to `AbstractSqsClient` along with caching results.
 
 ### Message Sender Implementation
 The SQS specific parts of the library are presented in the class diagram below.
