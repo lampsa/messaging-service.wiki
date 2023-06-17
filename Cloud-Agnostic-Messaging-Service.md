@@ -5,7 +5,7 @@ The cloud agnostic API aims to provide a unified and consistent interface for in
 
 :grey_exclamation: Note that asynchronous is not currently supported. It would require its own `AsyncMessagingService` interface.
 
-|![](https://github.com/lampsa/messaging-service/blob/main/assets/api.svg)|
+|![](https://github.com/lampsa/messaging-service/blob/main/assets/sender_api_class_diagram.svg)|
 |:--:|
 | *The Cloud Agnostic API Class diagram* |
 
