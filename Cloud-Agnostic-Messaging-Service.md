@@ -34,9 +34,10 @@ The cloud agnostic API aims to provide a unified and consistent interface for in
   - `String id`
   - `Map<String, String> attributes`
   - `String payload` contains the payload of the message as a String
-- `MessageHandler`
-  - `ProcessingState onMessageReceived(ReceivedMessageWrapper message)`
-- `ProcessingState`
+- `MessageHandler` is the interface that the client should implement to process messages
+  - `ProcessingState onMessageReceived(ReceivedMessageWrapper message)` method is called every time a message is received from the queue the client is listening.
+     - The client should return `ProcessingState` (defined below) based on its processing of the message
+- `ProcessingState` indicates
   - `PROCESSED` means that the consumer processed the message
   - `SKIPPED` means that the consumer skipped the message
   - `ABANDONED` means that the consumer abandoned the message and it should be placed to DLQ (not implemented)
