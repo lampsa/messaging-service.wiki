@@ -72,8 +72,9 @@ The SQS specific parts of the library are presented in the class diagram below.
 
 
 ## Exception Handling
-The exception handling is perhaps the most challenging part of the implementation.There are so many different types of exceptions that can arise, while interacting with the cloud messaging services. Yet, leaking these exceptions to application code would couple the code to the underlying platform.
+The exception handling is perhaps the most challenging part of the implementation. There are so many different types of exceptions that can arise, while interacting with the cloud messaging services. Yet, leaking these exceptions to application code would couple the code to the underlying platform.
 
+### SqsExceptions
 We start with the journey to cloud agnostic exceptions with [SqsException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/SqsException.html) and its subtypes. Notably, the specification talks about "Publishing **a message** to a queue, which would indicate that the batch functionality with the corresponding exception types are not needed. This excludes the following subtypes: 
 [~~BatchEntryIdsNotDistinctException~~](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/BatchEntryIdsNotDistinctException.html), [~~BatchRequestTooLongException~~](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/BatchRequestTooLongException.html), [~~EmptyBatchRequestException~~](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/EmptyBatchRequestException.html), 
 [~~InvalidBatchEntryIdException~~](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/InvalidBatchEntryIdException.html), and
@@ -92,7 +93,37 @@ We start with the journey to cloud agnostic exceptions with [SqsException](https
 
 Unfortunately, the queue operations also throw a generic [AwsServiceException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/awscore/exception/AwsServiceException.html), which has a vast amount (298) of subtypes. It is safe to say that most of the subtypes are utterly irrelevant to the service and will never be thrown. Sadly, I don't have time to comb them through as part of this exercise.
 
-[AbortedException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/AbortedException.html), [ApiCallAttemptTimeoutException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/ApiCallAttemptTimeoutException.html), [ApiCallTimeoutException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/ApiCallTimeoutException.html), [Crc32MismatchException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/Crc32MismatchException.html), [EndpointDiscoveryFailedException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/endpointdiscovery/EndpointDiscoveryFailedException.html), [ExpiredTokenException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sso/auth/ExpiredTokenException.html), [NonRetryableException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/NonRetryableException.html), [RetryableException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/RetryableException.html), [SdkJsonGenerator.JsonGenerationException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/protocols/json/SdkJsonGenerator.JsonGenerationException.html)
+### SQS SDK Exceptions
+
+- [AbortedException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/AbortedException.html)
+  - This exception is thrown when an operation is aborted due to some specific conditions or errors
+  - It usually indicates a failure or interruption in the operation, such as a network failure or a timeout
+- [ApiCallAttemptTimeoutException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/ApiCallAttemptTimeoutException.html)
+  - This exception is thrown when an API call attempt exceeds the configured timeout duration
+  - It indicates that the operation took longer than the specified timeout to complete and was therefore aborted
+- [ApiCallTimeoutException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/ApiCallTimeoutException.html)
+  - Similar to ApiCallAttemptTimeoutException, this exception is thrown when an API call exceeds the maximum allowed time for execution.
+  - It indicates that the operation timed out before completion.
+- [Crc32MismatchException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/Crc32MismatchException.html)
+  - This exception is thrown when there is a mismatch in the CRC32 checksum of the received message
+  - It usually indicates that the message integrity has been compromised during transmission
+- [EndpointDiscoveryFailedException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/endpointdiscovery/EndpointDiscoveryFailedException.html)
+  - This exception is thrown when the endpoint discovery process fails.
+  - Endpoint discovery allows clients to discover the appropriate endpoint for making API calls automatically.
+  - If the discovery process fails, this exception is thrown.
+- [ExpiredTokenException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sso/auth/ExpiredTokenException.html)
+  - This exception is thrown when the security token used for authentication has expired
+  - It indicates that the credentials used to authenticate the API call have become invalid due to expiration
+- [NonRetryableException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/NonRetryableException.html)
+  - This exception is thrown when an error occurs that is considered non-retryable
+  - It usually indicates an error that cannot be resolved by retrying the operation, such as an invalid request or insufficient permissions
+- [RetryableException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/RetryableException.html)
+  - This exception is thrown when an error occurs that is considered retryable
+  - It indicates that the operation failed temporarily due to various reasons, such as network issues or service throttling
+  - Retrying the operation may lead to successful completion
+- [SdkJsonGenerator.JsonGenerationException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/protocols/json/SdkJsonGenerator.JsonGenerationException.html)
+  - This exception is specific to the JSON generation process in the AWS SDK for Java
+  - It is thrown when there is an error during the generation of JSON data, such as invalid formatting or unsupported data types
 
 # Considerations for Supporting Other Cloud Providers
 ## Partitioning
