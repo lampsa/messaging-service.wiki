@@ -71,14 +71,14 @@ The SQS specific parts of the library are presented in the class diagram below.
 - `SqsClient` has `receiveMessages(ReceiveMessagesRequest)` method, which `SqsMessageReceiver` uses to send requests to the SQS service, which result in `ReceiveMessagesResponse` to be sent back
 
 ## Exception Handling
-The exception handling is perhaps the most challenging part of the implementation. There are so many different types of exceptions that can arise, while interacting with the cloud messaging services. Yet, leaking these exceptions to application code would couple the code to the underlying platform.
+The exception handling is perhaps the most challenging part of the implementation. There are so many different types of exceptions that can arise, while interacting with the cloud messaging services. Yet, leaking these exceptions to application code would couple the code to the underlying platform. It was not possible for me to go through all the possible exceptions in all of the platforms, but I would suggest to use the following strategy for exception handling:
 
 1. Identify and categorize the exceptions that can thrown from any of the cloud platforms
 2. Identify overlap between those exceptions and exceptions categories
 3. Identify exceptions and/or exceptions categories that the client can reasonably do anything about beside logging
 4. Implement centralized logging for exceptions the client cannot do anything about
-5. Identify the set of exceptions that should always be handled in same way and implement client library functionality to cover that
-6. Pass the rest of the exceptions to the client in a cloud agnostic representation
+5. Identify the set of exceptions that should always be handled in same way and implement client library functionality to cover that (e.g. put faulty/tampered requests to a DLQ)
+6. Pass the rest of the exceptions to the client in a cloud agnostic representation to be dealt with
 
 ### SqsExceptions
 We start with the journey to cloud agnostic exceptions with [SqsException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/SqsException.html) and its subtypes. Notably, the specification talks about "Publishing **a message** to a queue, which would indicate that the batch functionality with the corresponding exception types are not needed. This excludes the following subtypes: 
