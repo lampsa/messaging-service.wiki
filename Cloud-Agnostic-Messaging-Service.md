@@ -95,15 +95,9 @@ Unfortunately, the queue operations also throw a generic [AwsServiceException](h
 
 ### SQS SDK Exceptions
 
-- [AbortedException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/AbortedException.html)
-  - This exception is thrown when an operation is aborted due to some specific conditions or errors
-  - It usually indicates a failure or interruption in the operation, such as a network failure or a timeout
-- [ApiCallAttemptTimeoutException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/ApiCallAttemptTimeoutException.html)
-  - This exception is thrown when an API call attempt exceeds the configured timeout duration
-  - It indicates that the operation took longer than the specified timeout to complete and was therefore aborted
-- [ApiCallTimeoutException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/ApiCallTimeoutException.html)
-  - Similar to ApiCallAttemptTimeoutException, this exception is thrown when an API call exceeds the maximum allowed time for execution.
-  - It indicates that the operation timed out before completion.
+- **Interrupt Exception:** [AbortedException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/AbortedException.html)
+- **Timeout Exceptions:** [ApiCallAttemptTimeoutException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/ApiCallAttemptTimeoutException.html), [ApiCallTimeoutException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/ApiCallTimeoutException.html)
+
 - [Crc32MismatchException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/Crc32MismatchException.html)
   - This exception is thrown when there is a mismatch in the CRC32 checksum of the received message
   - It usually indicates that the message integrity has been compromised during transmission
