@@ -55,7 +55,7 @@ The AWS implemented `SqsClient` has a `getQueueUrl(GetQueueUrlRequest)` method, 
 Another piece of shared functionality for both the sender and the receiver implementations is `SqsExceptionMapper`, which maps the SQS specific exceptions to cloud agnostic ones (see [Exception Handling](https://github.com/lampsa/messaging-service/wiki/Cloud-Agnostic-Messaging-Service#exception-handling)). It has a method for each exception type, which throws a suitable cloud agnostic exception
 :
 - `mapToCloudAgnosticException(SqsException e)`
-- `mapToCloudAgnosticException(SdkClientException e)
+- `mapToCloudAgnosticException(SdkClientException e)`
 
 ### Message Sender Implementation
 The SQS specific parts of the library are presented in the class diagram below.
