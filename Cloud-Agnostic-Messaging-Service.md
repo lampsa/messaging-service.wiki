@@ -131,4 +131,4 @@ But on the consumer side, these systems differ significantly. In AWS SQS, there 
 The partitioning/ordering problem may or may not be significant depending on the use case, but the semantic differences between message group id and partition id are something to consider.
 
 ## Acknowledging Messages
-
+Another potential point of friction for supporting multiple cloud providers is how acknowledging messages work in them. For example, AWS SQS doesn't really have such a mechanism beyond deleting the message from the queue (see [SQS message operations](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/examples-sqs-messages.html)).
