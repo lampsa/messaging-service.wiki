@@ -97,17 +97,16 @@ Unfortunately, the queue operations also throw a generic [AwsServiceException](h
 
 - **Interrupt Exception:** [AbortedException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/AbortedException.html)
 - **Timeout Exceptions:** [ApiCallAttemptTimeoutException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/ApiCallAttemptTimeoutException.html), [ApiCallTimeoutException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/ApiCallTimeoutException.html)
-
-- [Crc32MismatchException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/Crc32MismatchException.html)
-  - This exception is thrown when there is a mismatch in the CRC32 checksum of the received message
-  - It usually indicates that the message integrity has been compromised during transmission
+- **Message Integrity Exception:** [Crc32MismatchException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/Crc32MismatchException.html)
 - [EndpointDiscoveryFailedException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/endpointdiscovery/EndpointDiscoveryFailedException.html)
   - This exception is thrown when the endpoint discovery process fails.
   - Endpoint discovery allows clients to discover the appropriate endpoint for making API calls automatically.
   - If the discovery process fails, this exception is thrown.
-- [ExpiredTokenException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sso/auth/ExpiredTokenException.html)
+- **Security Token Exception:** [ExpiredTokenException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sso/auth/ExpiredTokenException.html)
   - This exception is thrown when the security token used for authentication has expired
   - It indicates that the credentials used to authenticate the API call have become invalid due to expiration
+
+- **JSON Processing Exception:** [SdkJsonGenerator.JsonGenerationException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/protocols/json/SdkJsonGenerator.JsonGenerationException.html)
 - [NonRetryableException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/NonRetryableException.html)
   - This exception is thrown when an error occurs that is considered non-retryable
   - It usually indicates an error that cannot be resolved by retrying the operation, such as an invalid request or insufficient permissions
@@ -115,9 +114,6 @@ Unfortunately, the queue operations also throw a generic [AwsServiceException](h
   - This exception is thrown when an error occurs that is considered retryable
   - It indicates that the operation failed temporarily due to various reasons, such as network issues or service throttling
   - Retrying the operation may lead to successful completion
-- [SdkJsonGenerator.JsonGenerationException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/protocols/json/SdkJsonGenerator.JsonGenerationException.html)
-  - This exception is specific to the JSON generation process in the AWS SDK for Java
-  - It is thrown when there is an error during the generation of JSON data, such as invalid formatting or unsupported data types
 
 # Considerations for Supporting Other Cloud Providers
 ## Partitioning
