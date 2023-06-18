@@ -104,6 +104,7 @@ We start with the journey to cloud agnostic exceptions with [SqsException](https
 Unfortunately, the queue operations also throw a generic [AwsServiceException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/awscore/exception/AwsServiceException.html), which has a vast amount (298) of subtypes. It is safe to say that most of the subtypes are utterly irrelevant to the service and will never be thrown. Sadly, I don't have time to comb them through as part of this exercise.
 
 ### SQS SDK Exceptions
+The SQS SDK also defines a set of client side exceptions that are categorized below: 
 
 - **Interrupt Exception:** [AbortedException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/AbortedException.html)
 - **Timeout Exceptions:** [ApiCallAttemptTimeoutException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/ApiCallAttemptTimeoutException.html), [ApiCallTimeoutException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/ApiCallTimeoutException.html)
@@ -112,6 +113,7 @@ Unfortunately, the queue operations also throw a generic [AwsServiceException](h
 - **Security Token Exception:** [ExpiredTokenException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sso/auth/ExpiredTokenException.html)
 - **JSON Processing Exception:** [SdkJsonGenerator.JsonGenerationException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/protocols/json/SdkJsonGenerator.JsonGenerationException.html)
 
+The SDK also defines two categories of exceptions based on the perceived permanence of the error condition. Azure [EventHubException](https://learn.microsoft.com/en-us/java/api/com.microsoft.azure.eventhubs.eventhubexception?view=azure-java-stable) has a similar concept in `isTransient` attribute.
 - [NonRetryableException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/NonRetryableException.html)
   - This exception is thrown when an error occurs that is considered non-retryable
   - It usually indicates an error that cannot be resolved by retrying the operation, such as an invalid request or insufficient permissions
