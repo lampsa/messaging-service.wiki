@@ -84,7 +84,7 @@ The exception handling is perhaps the most challenging part of the implementatio
 
 In the following subsections, I will demonstrate exception categorization for AWS SQS related exceptions. This represents the step 1. in the list and should be repeated for other platforms.
 
-### SqsExceptions
+### SQS Exceptions
 We start with the journey to cloud agnostic exceptions with [SqsException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/SqsException.html) and its subtypes. Notably, the specification talks about "Publishing **a message** to a queue, which would indicate that the batch functionality with the corresponding exception types are not needed. This excludes the following subtypes: 
 [~~BatchEntryIdsNotDistinctException~~](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/BatchEntryIdsNotDistinctException.html), [~~BatchRequestTooLongException~~](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/BatchRequestTooLongException.html), [~~EmptyBatchRequestException~~](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/EmptyBatchRequestException.html), 
 [~~InvalidBatchEntryIdException~~](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/InvalidBatchEntryIdException.html), and
