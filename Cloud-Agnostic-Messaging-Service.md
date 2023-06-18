@@ -98,10 +98,7 @@ Unfortunately, the queue operations also throw a generic [AwsServiceException](h
 - **Interrupt Exception:** [AbortedException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/AbortedException.html)
 - **Timeout Exceptions:** [ApiCallAttemptTimeoutException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/ApiCallAttemptTimeoutException.html), [ApiCallTimeoutException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/ApiCallTimeoutException.html)
 - **Message Integrity Exception:** [Crc32MismatchException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/Crc32MismatchException.html)
-- [EndpointDiscoveryFailedException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/endpointdiscovery/EndpointDiscoveryFailedException.html)
-  - This exception is thrown when the endpoint discovery process fails.
-  - Endpoint discovery allows clients to discover the appropriate endpoint for making API calls automatically.
-  - If the discovery process fails, this exception is thrown.
+- **[EndpointDiscoveryFailedException]:**(https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/endpointdiscovery/EndpointDiscoveryFailedException.html)
 - **Security Token Exception:** [ExpiredTokenException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sso/auth/ExpiredTokenException.html)
   - This exception is thrown when the security token used for authentication has expired
   - It indicates that the credentials used to authenticate the API call have become invalid due to expiration
