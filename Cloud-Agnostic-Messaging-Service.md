@@ -59,7 +59,7 @@ Another piece of shared functionality for both the sender and the receiver imple
 - `mapToCloudAgnosticException(SdkClientException e)`
 
 ### Message Sender Implementation
-The SQS specific parts of the library are presented in the class diagram below.
+The SQS specific parts of the library for message sending are highlighted in blue in the class diagram below.
 |![](https://github.com/lampsa/messaging-service/blob/main/assets/sender_sqs_class_diagram.svg)|
 |:--:|
 | *The SQS Support for Message Sending Class Diagram* |
@@ -67,26 +67,27 @@ The SQS specific parts of the library are presented in the class diagram below.
 - `SqsClient` has `sendMessage(SendMessageRequest)` method, which `SqsMessageSender` uses to send requests to the SQS service, which result in `SendMessageResponse` to be sent back
 
 ### Message Receiver Implementation
+The SQS specific parts of the library for message receiving are highlighted in blue in the class diagram below.
 |![](https://github.com/lampsa/messaging-service/blob/main/assets/receiver_sqs_class_diagram.svg)|
 |:--:|
 | *The SQS Support for Receiving Messages Class Diagram* |
-- `SqsMessageReceiver` implements the cloud agnostic `MessageReceive` interface to receive messages from the SQS service using AWS implemented `SqsClient`. It also uses the `SqsExceptionHandler` to map potentially resulting exceptions to cloud agnostic ones
+- `SqsMessageReceiver` implements the cloud agnostic `MessageReceiver` interface to receive messages from the SQS service using AWS implemented `SqsClient`. It also uses the `SqsExceptionHandler` to map potentially resulting exceptions to cloud agnostic ones
 - `SqsClient` has `receiveMessages(ReceiveMessagesRequest)` method, which `SqsMessageReceiver` uses to send requests to the SQS service, which result in `ReceiveMessagesResponse` to be sent back
 
 ## Exception Handling
 The exception handling is perhaps the most challenging part of the implementation. There are so many different types of exceptions that can arise, while interacting with the cloud messaging services. Yet, leaking these exceptions to application code would couple the code to the underlying platform. It was not possible for me to go through all the possible exceptions in all of the platforms, but I would suggest to use the following strategy for exception handling:
 
-1. Identify and categorize the exceptions that can thrown from any of the cloud platforms
+1. Identify and categorize the exceptions that can be thrown from any of the cloud platforms
 2. Identify overlap between those exceptions and exceptions categories
 3. Identify exceptions and/or exceptions categories that the client can reasonably do anything about beside logging
 4. Implement centralized logging for exceptions the client cannot do anything about
 5. Identify the set of exceptions that should always be handled in same way and implement client library functionality to cover that (e.g. put faulty/tampered requests to a DLQ)
 6. Pass the rest of the exceptions to the client in a cloud agnostic representation to be dealt with
 
-In the following subsections, I will demonstrate exception categorization for AWS SQS related exceptions. This represents the step 1. in the list and should be repeated for other platforms.
+In the following subsections, I will demonstrate exception categorization for AWS SQS related exceptions. This represents the step 1 in the list and it should be repeated for other platforms.
 
 ### SQS Exceptions
-We start with the journey to cloud agnostic exceptions with [SqsException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/SqsException.html) and its subtypes. Notably, the specification talks about "Publishing **a message** to a queue, which would indicate that the batch functionality with the corresponding exception types are not needed. This excludes the following subtypes: 
+We start the journey to cloud agnostic exceptions with [SqsException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/SqsException.html) and its subtypes. Notably, the specification talks about "Publishing **a message** to a queue, which would indicate that the batch functionality with the corresponding exception types are not needed. This excludes the following subtypes: 
 [~~BatchEntryIdsNotDistinctException~~](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/BatchEntryIdsNotDistinctException.html), [~~BatchRequestTooLongException~~](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/BatchRequestTooLongException.html), [~~EmptyBatchRequestException~~](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/EmptyBatchRequestException.html), 
 [~~InvalidBatchEntryIdException~~](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/InvalidBatchEntryIdException.html), and
 [~~TooManyEntriesInBatchRequestException~~](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/TooManyEntriesInBatchRequestException.html). Similarly, queues are not created through the library, which makes [~~QueueNameExistsException~~](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/QueueNameExistsException.html) something that can be omitted.
