@@ -70,11 +70,14 @@ The SQS specific parts of the library are presented in the class diagram below.
 - `SqsMessageReceiver` implements the cloud agnostic `MessageReceive` interface to receive messages from the SQS service using AWS implemented `SqsClient`. It also uses the `SqsExceptionHandler` to map potentially resulting exceptions to cloud agnostic ones
 - `SqsClient` has `receiveMessages(ReceiveMessagesRequest)` method, which `SqsMessageReceiver` uses to send requests to the SQS service, which result in `ReceiveMessagesResponse` to be sent back
 
-
 ## Exception Handling
 The exception handling is perhaps the most challenging part of the implementation. There are so many different types of exceptions that can arise, while interacting with the cloud messaging services. Yet, leaking these exceptions to application code would couple the code to the underlying platform.
 
-1. Identify and categorize the exceptions that can thrown
+1. Identify and categorize the exceptions that can thrown from any of the cloud platforms
+2. Identify overlap between those exceptions and exceptions categories
+3. Identify exceptions and/or exceptions categories that the client can reasonably do anything about beside logging
+4. Implement centralized logging for exceptions the client cannot do anything about
+5. Identify the set of exceptions that should always be handled in same way
 
 ### SqsExceptions
 We start with the journey to cloud agnostic exceptions with [SqsException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/SqsException.html) and its subtypes. Notably, the specification talks about "Publishing **a message** to a queue, which would indicate that the batch functionality with the corresponding exception types are not needed. This excludes the following subtypes: 
