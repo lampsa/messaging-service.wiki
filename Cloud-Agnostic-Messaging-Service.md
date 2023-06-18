@@ -1,7 +1,7 @@
 # Library Design
 
 ## The Cloud Agnostic Interface
-The cloud agnostic API aims to provide a unified and consistent interface for interacting with messaging services across multiple cloud providers. It abstracts away the specific details and differences of each provider, allowing developers to write code that is independent of the underlying cloud messaging service. The goal is to provide a "least common denominator" feature set that is supported by all the prospective cloud providers, ensuring portability and flexibility. The classes for the API are presented in the class diagram below. A short synopsis of the classes is also given below the diagram.
+The cloud agnostic API aims to provide a unified and consistent interface for interacting with messaging services across multiple cloud providers. It abstracts away the specific details and differences of each provider, allowing developers to write code that is independent of the underlying cloud messaging service. The goal is to provide a "least common denominator" feature set that is supported by all the prospective cloud providers, ensuring portability and flexibility. The classes for the API are presented in the class diagrams below: first for message sender API and then for message receiver API. A short synopsis of the classes is also given below the diagrams.
 
 ### Message Sender API
 
@@ -12,7 +12,7 @@ The cloud agnostic API aims to provide a unified and consistent interface for in
 - `MessageSender` interface serves as an universal entry point for sending a message to any of the cloud messaging services in scope
   - `void sendMessage(String queueName, SendMessageWrapper message)` sends a message to the specified queue
   - `Builder` is a static subclass that can be used to create cloud provider specific instance of `MessageSender`
-    - The interface does not offer many configuration options as they are expected to come an external source, e.g. environment variables. This is to avoid coupling the application code to a particular provider
+    - The interface does not offer many configuration options as they are expected to come from an external source, e.g. environment variables. This is to avoid coupling the application code to a particular provider
     - The protected method `provider(String)` can be use to override the configuration and is meant to be used for testing only
 - `SendMessageWrapper` is a data transfer object (DTO) for a generic queueable message. It has the following fields (getters are omitted from the diagram):
   - `String id` is the unique identifier of the message
@@ -21,7 +21,7 @@ The cloud agnostic API aims to provide a unified and consistent interface for in
   - `String partitionKey` is used to determine to which queue partition the message is send
   - `Builder` is a static subclass that can be used to create a `SendMessageWrapper` DTO
 
-:grey_exclamation: Note that asynchronous is not currently supported. It would require its own `AsyncMessageSender` interface.
+:grey_exclamation: Note that asynchronous messaging is not currently supported. It would require its own `AsyncMessageSender` interface.
 
 ### Message Receiver API
 |![](https://github.com/lampsa/messaging-service/blob/main/assets/receiver_api_class_diagram.svg)|
@@ -30,17 +30,18 @@ The cloud agnostic API aims to provide a unified and consistent interface for in
 - `MessageReceiver` interface serves as an universal entry point for receiving message from any of the cloud messaging services in scope
   - `receiveMessages(String queueName, MessageHandler handler)` registers a `MessageHandler` (see below) instance, which is called as messages are received from the specified queue
   - `stop()` method stops the messages being directed to the handler (used for testing)
-- `ReceivedMessageWrapper` is a data transfer object (DTO) for a generic item read from a queue and it can be create by using `ReceivedMessageBuilder`. It has the following fields (getters are omitted from the diagram):
+- `ReceivedMessageWrapper` is a data transfer object (DTO) for a generic item read from a queue and it can be create by using its static `Builder` class. It has the following fields (getters are omitted from the diagram):
   - `String id` is the unique identifier of the message
   - `Map<String, String> attributes` are the message attributes
   - `String payload` contains the payload of the message as a String
 - `MessageHandler` is the interface that the client should implement to process messages
   - `ProcessingState onMessageReceived(ReceivedMessageWrapper message)` method is called every time a message is received from the queue the client is listening.
      - The client should return `ProcessingState` (defined below) based on its processing of the message
-- `ProcessingState` indicates
-  - `PROCESSED` means that the consumer processed the message
-  - `SKIPPED` means that the consumer skipped the message
-  - `ABANDONED` means that the consumer abandoned the message and it should be placed to DLQ (not implemented)
+- `ProcessingState` is used to indicate the following states:
+  - `PROCESSED` that the consumer processed the message
+  - `SKIPPED` that the consumer skipped the message
+  - `ABANDONED` that the consumer abandoned the message and it should be placed to DLQ (not implemented)
+
 ## AWS SQS Support
 Both Sender and Receiver implementations for SQS extend a common base class `AbstractSqsClient`. It has the following methods, which can be accessed by its subclasses (and tests):
 - `SqsClient` is the AWS implementation of the SQS client library
@@ -52,7 +53,7 @@ Both Sender and Receiver implementations for SQS extend a common base class `Abs
 
 The AWS implemented `SqsClient` has a `getQueueUrl(GetQueueUrlRequest)` method, which returns in `GetQueueUrlResponse` that contains the queue url. This functionality is encapsulated to `AbstractSqsClient` along with caching results.
 
-Another piece of shared functionality for both the sender and the receiver implementations is `SqsExceptionMapper`, which maps the SQS specific exceptions to cloud agnostic ones (see [Exception Handling](https://github.com/lampsa/messaging-service/wiki/Cloud-Agnostic-Messaging-Service#exception-handling)). It has a method for each exception type, which throws a suitable cloud agnostic exception
+Another piece of shared functionality for both the sender and the receiver implementations is `SqsExceptionMapper`, which maps the SQS specific exceptions to cloud agnostic ones (see [Exception Handling](https://github.com/lampsa/messaging-service/wiki/Cloud-Agnostic-Messaging-Service#exception-handling)). It has a method for each exception type, which is mapped to throw a suitable cloud agnostic exception
 :
 - `mapToCloudAgnosticException(SqsException e)`
 - `mapToCloudAgnosticException(SdkClientException e)`
