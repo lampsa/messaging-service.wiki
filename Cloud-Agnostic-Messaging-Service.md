@@ -80,7 +80,7 @@ The exception handling is perhaps the most challenging part of the implementatio
 5. Identify the set of exceptions that should always be handled in same way and implement client library functionality to cover that (e.g. put faulty/tampered requests to a DLQ)
 6. Pass the rest of the exceptions to the client in a cloud agnostic representation to be dealt with
 
-In the following subsections, I will demonstrate exception categorization for AWS SQS related exceptions.
+In the following subsections, I will demonstrate exception categorization for AWS SQS related exceptions. This represents the step 1. in the list and should be repeated for other platforms.
 
 ### SqsExceptions
 We start with the journey to cloud agnostic exceptions with [SqsException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/SqsException.html) and its subtypes. Notably, the specification talks about "Publishing **a message** to a queue, which would indicate that the batch functionality with the corresponding exception types are not needed. This excludes the following subtypes: 
