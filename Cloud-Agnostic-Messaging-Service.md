@@ -98,12 +98,10 @@ Unfortunately, the queue operations also throw a generic [AwsServiceException](h
 - **Interrupt Exception:** [AbortedException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/AbortedException.html)
 - **Timeout Exceptions:** [ApiCallAttemptTimeoutException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/ApiCallAttemptTimeoutException.html), [ApiCallTimeoutException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/ApiCallTimeoutException.html)
 - **Message Integrity Exception:** [Crc32MismatchException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/Crc32MismatchException.html)
-- **[EndpointDiscoveryFailedException]:**(https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/endpointdiscovery/EndpointDiscoveryFailedException.html)
+- **Endpoint Discovery Exception:** [EndpointDiscoveryFailedException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/endpointdiscovery/EndpointDiscoveryFailedException.html)
 - **Security Token Exception:** [ExpiredTokenException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sso/auth/ExpiredTokenException.html)
-  - This exception is thrown when the security token used for authentication has expired
-  - It indicates that the credentials used to authenticate the API call have become invalid due to expiration
-
 - **JSON Processing Exception:** [SdkJsonGenerator.JsonGenerationException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/protocols/json/SdkJsonGenerator.JsonGenerationException.html)
+
 - [NonRetryableException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/core/exception/NonRetryableException.html)
   - This exception is thrown when an error occurs that is considered non-retryable
   - It usually indicates an error that cannot be resolved by retrying the operation, such as an invalid request or insufficient permissions
