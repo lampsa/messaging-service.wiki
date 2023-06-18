@@ -38,9 +38,9 @@ The cloud agnostic API aims to provide a unified and consistent interface for in
   - `ProcessingState onMessageReceived(ReceivedMessageWrapper message)` method is called every time a message is received from the queue the client is listening.
      - The client should return `ProcessingState` (defined below) based on its processing of the message
 - `ProcessingState` is used to indicate the following states:
-  - `PROCESSED` that the consumer processed the message
-  - `SKIPPED` that the consumer skipped the message
-  - `ABANDONED` that the consumer abandoned the message and it should be placed to DLQ (not implemented)
+  - `PROCESSED`: the consumer processed the message
+  - `SKIPPED`: the consumer skipped the message
+  - `ABANDONED`: the consumer abandoned the message and it should be placed to DLQ (not implemented)
 
 ## AWS SQS Support
 Both Sender and Receiver implementations for SQS extend a common base class `AbstractSqsClient`. It has the following methods, which can be accessed by its subclasses (and tests):
