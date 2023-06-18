@@ -74,6 +74,8 @@ The SQS specific parts of the library are presented in the class diagram below.
 ## Exception Handling
 The exception handling is perhaps the most challenging part of the implementation. There are so many different types of exceptions that can arise, while interacting with the cloud messaging services. Yet, leaking these exceptions to application code would couple the code to the underlying platform.
 
+1. Identify and categorize the exceptions that can thrown
+
 ### SqsExceptions
 We start with the journey to cloud agnostic exceptions with [SqsException](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/SqsException.html) and its subtypes. Notably, the specification talks about "Publishing **a message** to a queue, which would indicate that the batch functionality with the corresponding exception types are not needed. This excludes the following subtypes: 
 [~~BatchEntryIdsNotDistinctException~~](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/BatchEntryIdsNotDistinctException.html), [~~BatchRequestTooLongException~~](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/BatchRequestTooLongException.html), [~~EmptyBatchRequestException~~](https://sdk.amazonaws.com/java/api/latest/software/amazon/awssdk/services/sqs/model/EmptyBatchRequestException.html), 
